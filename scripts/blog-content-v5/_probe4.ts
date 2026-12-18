@@ -1,0 +1,10 @@
+import { PrismaClient } from "@prisma/client";
+const db = new PrismaClient();
+async function main() {
+  const check = ["start-rental-business-playbook-2026","excel-vs-rental-software","rental-calendar-overbooking","qr-code-equipment-tracking","rental-contract-clauses-guide","rental-accounting-guide","start-rental-business-iran","buy-vs-rent-equipment","rental-marketing-strategies","equipment-warehouse-management","preventive-maintenance-rental","moadian-invoicing-rental","rental-tax-deductions-guide","fleet-utilization-optimization","customer-credit-check-rental","delivery-logistics-rental-guide","seasonal-demand-rental","rental-kpi-guide","late-return-penalty-guide","damage-settlement-workflow","generator-rental-guide-iran","drone-rental-professional-guide","construction-machinery-rental-iran","excavator-rental-guide-iran","concrete-pump-mixer-rental","welding-machine-rental-guide","air-compressor-rental-guide","camera-lens-rental-guide","stage-sound-rental-guide","tent-canex-rental-guide","manlift-forklift-rental-guide","scaffolding-rental-guide","tehran-construction-rental-guide","mashhad-event-rental-guide","isfahan-industrial-rental-guide","shiraz-wedding-rental-guide","tabriz-conference-rental-guide","ahvaz-industrial-rental-guide","karaj-construction-rental-guide","qom-ceremony-rental-guide","rental-fraud-prevention-guide","quotation-automation-rental","rental-business-scaling-guide","last-minute-booking-management","equipment-photography-listings","photobooth-rental-guide","led-screen-rental-guide","conference-av-equipment-rental","laptop-computer-rental-guide","printer-copier-rental-guide","corporate-laptop-rental"];
+  const found = await db.blogPost.findMany({ where: { slug: { in: check } }, select: { slug: true, status: true, title: true } });
+  const foundSet = new Set(found.map(f => f.slug));
+  console.log("FOUND", found.length, "of", check.length);
+  check.forEach(c => { const f = found.find(x => x.slug === c); console.log(f ? "OK " : "MISS", c, f ? `(${f.status}) ${f.title}` : ""); });
+}
+main().catch(e => console.error("ERR:", e.message)).finally(() => db.$disconnect());

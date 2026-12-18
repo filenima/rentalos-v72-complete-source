@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tile" x1="0.06" y1="0.02" x2="0.94" y2="0.98">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="0.45" stop-color="#10b981"/>
+      <stop offset="0.75" stop-color="#0d9488"/>
+      <stop offset="1" stop-color="#115e59"/>
+    </linearGradient>
+    <radialGradient id="top" cx="0.3" cy="0.08" r="0.8">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.5" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(256 256) scale(1) translate(-256 -256)">
+    <rect x="26" y="26" width="460" height="460" rx="112" fill="url(#tile)"/>
+    <rect x="26" y="26" width="460" height="460" rx="112" fill="url(#top)"/>
+    <!-- بدنهٔ تقویم -->
+    <rect x="136" y="150" width="240" height="224" rx="48" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+    <!-- حلقه‌های تقویم -->
+    <path d="M198 118 v44" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+    <path d="M314 118 v44" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+    <!-- خط جداکنندهٔ سر تقویم -->
+    <path d="M136 226 h240" stroke="#ffffff" stroke-width="18" stroke-linecap="round" opacity="0.85"/>
+    <!-- تیک کهربایی -->
+    <path d="M206 300 l44 44 l86 -92" fill="none" stroke="url(#amber)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- ستارهٔ کوچک (اسپارک برند) -->
+    <path d="M418 116 c7 17 18 28 35 35 c-17 7 -28 18 -35 35 c-7 -17 -18 -28 -35 -35 c17 -7 28 -18 35 -35 z" fill="#fbbf24" fill-opacity="0.95"/>
+  </g>
+</svg>

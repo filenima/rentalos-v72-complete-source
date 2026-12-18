@@ -1,0 +1,515 @@
+/* ============================================================
+   Rental OS — لندینگ v8 «Cinematic Industrial Premium»
+   • انیمیشن‌ها CSS-only روی transform/opacity (GPU).
+   • TASK-3 (دو-تمِ کامل): هیرو/نوار آمار/CTA/فوتر دیگر «تیرهٔ ثابت»
+     نیستند — همه سطوح از لایهٔ متغیر --lnd-* (globals.css) تغذیه
+     می‌شوند: مُد روشن = طراحی روشنِ حرفه‌ای (کاغذ عاجی + تیل برند)،
+     مُد تاریک = همان DNA سینمایی قبلی. رنگ‌ها از --primary (پل
+     teal-*) و --glow (کهربای تم) مشتق می‌شوند تا ۱۰ پالت [data-theme]
+     در هر دو مُد کار کنند. کلاس .l8-cinema سطوحی را که عمداً DNA
+     تیره را نگه می‌دارند (مثل /ofogh-plus) در هر دو مُد پین می‌کند.
+   ============================================================ */
+
+/* ---------- ۰) کهربای اشباع — متن/ستاره/تیک ---------- */
+/* m-brand(A11y): ستاره‌ها در مُد روشن با ۱۸٪ سیاه تیره می‌شوند (همان الگوی
+   l8-glow-text) تا کنتراستِ شیء گرافیکی روی کاغذ عاجی ≈۳:۱ بماند؛
+   در مُد تاریک کهربای کاملِ روشن (#fbbf24) استفاده می‌شود */
+.l8-star { color: color-mix(in srgb, var(--glow, #f59e0b) 82%, #000000); }
+.dark .l8-star { color: var(--glow, #fbbf24); }
+
+.l8-glow-text {
+  color: color-mix(in srgb, var(--glow, #f59e0b) 76%, #000000);
+}
+.dark .l8-glow-text {
+  color: color-mix(in srgb, var(--glow, #f59e0b) 55%, #ffffff);
+}
+
+.l8-offer-pill {
+  background: color-mix(in srgb, var(--glow, #f59e0b) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--glow, #f59e0b) 34%, transparent);
+  color: color-mix(in srgb, var(--glow, #f59e0b) 74%, #000000);
+}
+.dark .l8-offer-pill {
+  color: color-mix(in srgb, var(--glow, #f59e0b) 58%, #ffffff);
+}
+
+/* ---------- ۱) هیرو — سطح سینمایی: تاریک = اسلیت قبلی، روشن = عاجی ----------
+   TASK-3: پس‌زمینه از --lnd-hero-bg (کامپوزیشن لایه‌ای هر مُد) می‌آید؛
+   در مُد روشن کاغذ عاجی با ته‌رنگ‌های تیل/کهربا و متن جوهری */
+.l8-hero {
+  background: var(--lnd-hero-bg);
+  color: var(--lnd-text);
+}
+
+/* داخل سطوح تیره (فقط مُد تاریک + سطوح سینمایی پین‌شده .l8-cinema)،
+   پل teal/amber باید روشن بماند (بازتعریف لوکال) — در مُد روشن این
+   بازتعریف اعمال نمی‌شود تا مقیاس روشنِ استاندارد معتبر بماند */
+.dark .l8-hero,
+.dark .l8-stats-band,
+.dark .l8-cta-panel,
+.dark .l8-footer,
+.l8-cinema {
+  --color-teal-200: color-mix(in srgb, var(--primary) 36%, #ffffff);
+  --color-teal-300: color-mix(in srgb, var(--primary) 50%, #ffffff);
+  --color-teal-400: color-mix(in srgb, var(--primary) 66%, #ffffff);
+  --color-teal-500: color-mix(in srgb, var(--primary) 82%, #000000);
+  --color-teal-600: color-mix(in srgb, var(--primary) 64%, #000000);
+  --color-amber-200: color-mix(in srgb, var(--glow, #f59e0b) 42%, #ffffff);
+  --color-amber-300: color-mix(in srgb, var(--glow, #f59e0b) 62%, #ffffff);
+  --color-amber-400: var(--glow, #f59e0b);
+  --color-amber-500: var(--glow, #f59e0b);
+}
+
+/* گرید نقطه‌ای ظریف + درفت آهسته
+   PERF(3-FIX/fix3): قبلاً background-position انیمیت می‌شد → رپینت کامل
+   هیرو در «هر فریم» (۳۰ ثانیه، بی‌نهایت). حالا لایهٔ گرید یک المان واقعی
+   است که با transform: translate3d روی کامپوزیتور حرکت می‌کند (صفر رپینت).
+   نتیجهٔ بصری پیکسل‌به‌پیکسل یکسان است: همان الگو (کاشی ۴۶px)، همان
+   فاز اولیه (لایه یک کاشی از هر طرف بزرگ‌تر است ← خطوط دقیقاً سر جای
+   قبلی)، همان سرعت/جهت (۰→۴۶px راست‌وپایین در ۳۰s) و همان ماسک شعاعی
+   روی جعبهٔ هیرو (المان والد، ثابت). */
+.l8-hero-grid {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 82% 64% at 50% 6%, black 22%, transparent 76%);
+  mask-image: radial-gradient(ellipse 82% 64% at 50% 6%, black 22%, transparent 76%);
+}
+.l8-hero-grid-move {
+  position: absolute;
+  /* یک کاشی (۴۶px) از هر چهار طرف بزرگ‌تر از والد ← پوشش کامل در تمام
+     طول انیمیشن + فاز الگوی هم‌ارز background-position: 0 0 قبلی */
+  inset: -46px;
+  background-image:
+    linear-gradient(var(--lnd-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lnd-grid-line) 1px, transparent 1px);
+  background-size: 46px 46px;
+  will-change: transform;
+  animation: l8-grid 30s linear infinite;
+}
+
+@keyframes l8-grid {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(46px, 46px, 0); }
+}
+
+/* نویز خیلی ظریف (SVG درون‌خطی) */
+.l8-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* شفق‌های شناور — POLLISH(B8): ماسک شعاعی، لبهٔ بریدهٔ بلور را حذف می‌کند */
+.l8-aur-1, .l8-aur-2 {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  -webkit-mask-image: radial-gradient(closest-side, black 52%, transparent 100%);
+  mask-image: radial-gradient(closest-side, black 52%, transparent 100%);
+}
+.l8-aur-1 {
+  background: var(--lnd-aur-1);
+  animation: l8-aur-a 20s ease-in-out infinite;
+}
+.l8-aur-2 {
+  background: var(--lnd-aur-2);
+  animation: l8-aur-b 26s ease-in-out infinite;
+}
+
+@keyframes l8-aur-a {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.55; }
+  50% { transform: translate(-48px, 36px) scale(1.18); opacity: 0.85; }
+}
+@keyframes l8-aur-b {
+  0%, 100% { transform: translate(0, 0) scale(1.06); opacity: 0.4; }
+  50% { transform: translate(42px, -30px) scale(0.94); opacity: 0.65; }
+}
+
+/* متن گرادیانی هیرو — تاریک: پلکانی فیروزه→زمرد روشن (قبلی)؛
+   روشن: تیلِ عمیق برند → ته‌رنگ کهربای گرم (AA روی کاغذ عاجی) */
+.l8-grad-text {
+  background: var(--lnd-grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* خط زیر گرادیانی کلمهٔ کلیدی هیرو — از هر دو مُد */
+.l8-underline-grad {
+  background: var(--lnd-underline-grad);
+}
+
+/* شیشه (چیپ‌ها و قاب موکاپ) — تاریک: شیشهٔ دودی قبلی؛ روشن: شیشهٔ سفید مات */
+.l8-glass {
+  background: var(--lnd-glass);
+  border: 1px solid var(--lnd-glass-border);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* ---------- ۲) دکمهٔ اصلی — POLLISH(A3): شیب تمیز teal-600→teal-500
+   (مقیاس محلی سطوح تیره) + متن سفید بولد + سایهٔ ظریف برای تضاد AA ---------- */
+.l8-btn-primary {
+  background: linear-gradient(118deg,
+    color-mix(in srgb, var(--primary) 64%, #000000) 0%,
+    color-mix(in srgb, var(--primary) 82%, #000000) 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 1.5px rgba(0, 20, 17, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 8px 22px -10px color-mix(in srgb, var(--primary) 58%, transparent);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s;
+}
+.l8-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 14px 34px -12px color-mix(in srgb, var(--primary) 66%, transparent);
+}
+.l8-btn-primary:active { transform: translateY(0); }
+
+/* کاشی گرادیانی آیکون‌ها — در هر دو مُد کنتراست تضمین‌شده */
+.l8-tile {
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--primary) 88%, #000000),
+    color-mix(in srgb, var(--primary) 56%, var(--glow, #f59e0b)));
+  color: #ffffff;
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--primary) 60%, transparent);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s;
+}
+.group:hover .l8-tile {
+  transform: scale(1.08) rotate(-2deg);
+  filter: saturate(1.3) brightness(1.1);
+}
+
+/* درخشش سویپ روی دکمهٔ اصلی */
+.l8-shine { position: relative; overflow: hidden; }
+.l8-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 36%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+  transform: translateX(-170%);
+  animation: l8-shine 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes l8-shine {
+  from { transform: translateX(-170%); }
+  to { transform: translateX(320%); }
+}
+
+/* ---------- ۳) ورود موکاپ: پرسپکتیو + فرود نرم ---------- */
+.l8-mock {
+  animation: l8-mock-in 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  transform-origin: 50% 0%;
+}
+@keyframes l8-mock-in {
+  from { opacity: 0; transform: perspective(1400px) rotateX(9deg) translateY(34px) scale(0.965); }
+  to { opacity: 1; transform: perspective(1400px) rotateX(0deg) translateY(0) scale(1); }
+}
+
+/* چیپ‌های شناور دور موکاپ (فقط ۲ عدد — B5) */
+.l8-float { animation: l8-float 7s ease-in-out infinite; will-change: transform; }
+.l8-float-2 { animation: l8-float 9.5s ease-in-out -3.2s infinite; will-change: transform; }
+@keyframes l8-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+/* نقطهٔ درخشان انتهای منحنی درآمد (B7) */
+.l8-glow-dot {
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--primary) 22%, transparent),
+    0 0 14px 3px color-mix(in srgb, var(--primary) 60%, transparent);
+}
+
+/* نقطهٔ تپنده */
+.l8-dot { animation: l8-dot 1.9s ease-in-out infinite; }
+@keyframes l8-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.72); }
+}
+
+/* هالهٔ حلقه‌ای (رزرو جدید) — PERF(2-c): قبلاً box-shadow انیمیت می‌شد
+   (رپینت هر فریم برای همیشه). حالا همان موجِ انبساطی کهربایی روی یک
+   شبه‌المان جدا فقط با transform/opacity روی کامپوزیتور می‌تپد — صفر
+   رپینت، ظاهر حفظ شده. */
+.l8-ring { position: relative; }
+.l8-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--glow, #f59e0b) 45%, transparent);
+  animation: l8-ring 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+@keyframes l8-ring {
+  0% { transform: scale(1); opacity: 1; }
+  70%, 100% { transform: scale(1.75); opacity: 0; }
+}
+
+/* سلول تقویم داخل موکاپ */
+.l8-cal-warn { background: linear-gradient(180deg, color-mix(in srgb, var(--glow, #f59e0b) 55%, #ffffff), var(--glow, #f59e0b)); }
+
+/* ---------- ۴) مارکی بی‌نهایت ---------- */
+.l8-marquee { animation: l8-marquee 40s linear infinite; will-change: transform; }
+.l8-marquee:hover { animation-play-state: paused; }
+@keyframes l8-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+
+/* نشان شمارهٔ گام‌ها (تایم‌لاین) — کهربای اشباع با متن تیره */
+.l8-badge-num {
+  background: var(--glow, #f59e0b);
+  color: #33240a;
+  box-shadow: 0 4px 12px -4px color-mix(in srgb, var(--glow, #f59e0b) 60%, transparent);
+}
+
+/* ---------- ۵) اعداد گرادیانی نوار آمار — تاریک: همان روشنِ قبلی؛
+   روشن: تیلِ عمیق برند روی باند سفید */
+.l8-stat-num {
+  background: var(--lnd-stat-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- ۶) پلن محبوب: قاب گرادیانی ---------- */
+.l8-plan-hot {
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--primary) 72%, var(--glow, #f59e0b)) 0%,
+      var(--primary) 45%,
+      color-mix(in srgb, var(--primary) 50%, var(--glow, #f59e0b)) 100%) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 26px 64px -22px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+/* ---------- ۷) امضای متحرک (کارت قرارداد بنتو) — POLLISH(D11):
+   رسم امضا با هاور کارت یا خودکار پس از reveal بخش */
+.l8-sign path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  transition: stroke-dashoffset 1.25s ease 0.12s;
+}
+.group:hover .l8-sign path,
+[data-rv="in"] .l8-sign path { stroke-dashoffset: 0; }
+
+/* خط اسکن QR */
+.l8-scan { animation: l8-scan 2.6s ease-in-out infinite; will-change: transform; }
+@keyframes l8-scan {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(-20px); opacity: 0.4; }
+}
+
+/* ---------- ۸) نوار آمار + پنل CTA نهایی + فوتر — دو-تم (TASK-3) ----------
+   نوار آمار: تاریک = باند slate-900 قبلی؛ روشن = باند سفید با خط و سایه */
+.l8-stats-band {
+  background: var(--lnd-band-bg);
+  border-block: 1px solid var(--lnd-band-border);
+  color: var(--lnd-text);
+}
+
+/* پنل CTA: تاریک = همان گرادیانت teal-950 → slate-950 قبلی + بافت نقطه‌ای؛
+   روشن = پنل سفید-یشمی با هالهٔ تیل/کهربا */
+.l8-cta-panel {
+  background: var(--lnd-cta-bg);
+  color: var(--lnd-cta-text);
+}
+.l8-cta-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(var(--lnd-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lnd-grid-line) 1px, transparent 1px);
+  background-size: 38px 38px;
+  -webkit-mask-image: radial-gradient(ellipse 62% 72% at 50% 46%, black 26%, transparent 66%);
+  mask-image: radial-gradient(ellipse 62% 72% at 50% 46%, black 26%, transparent 66%);
+}
+
+/* فوتر: تاریک = همان اسلیت قبلی؛ روشن = عاجی عمیق با خط بالایی */
+.l8-footer {
+  background: var(--lnd-footer-bg);
+  color: var(--lnd-footer-text);
+  border-top: 1px solid var(--lnd-footer-divider);
+}
+
+/* POLLISH(C9): گذار هیرو→بخش‌ها — ۹۶px؛ دو-تم: هر دو سر گرادیان از
+   --lnd-hero-edge/--lnd-fade-hero-* (هر مُد دقیقاً همان استاپ‌های قبلی) */
+.l8-fade-band {
+  height: 96px;
+  background: linear-gradient(to bottom,
+    var(--lnd-hero-edge) 0%,
+    var(--lnd-fade-hero-mid) 58%,
+    var(--lnd-fade-hero-end) 100%);
+}
+
+/* POLLISH: گذار پیش از فوتر — قرینهٔ نوار گذار هیرو؛ دو-تم */
+.l8-fade-band-footer {
+  height: 64px;
+  background: linear-gradient(to bottom,
+    var(--lnd-fade-foot-from) 0%,
+    var(--lnd-fade-foot-mid) 62%,
+    var(--lnd-fade-foot-end) 100%);
+}
+
+/* ---------- ۹) FAQ بومی (details/summary) ---------- */
+.l8-faq summary { list-style: none; cursor: pointer; }
+.l8-faq summary::-webkit-details-marker { display: none; }
+.l8-faq .l8-plus { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.l8-faq details[open] .l8-plus { transform: rotate(45deg); }
+.l8-faq details[open] .l8-faq-a { animation: l8-faq-in 0.4s ease both; }
+@keyframes l8-faq-in {
+  from { opacity: 0; transform: translateY(-7px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* پنل موبایل نوبار */
+.l8-panel { animation: l8-panel-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes l8-panel-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ورود آیتم‌های منوی موبایل */
+.l8-menu-item { animation: l8-menu-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes l8-menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- ۱۰) کاهش حرکت + حالت سبک ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .l8-hero-grid-move,
+  .l8-aur-1, .l8-aur-2,
+  .l8-marquee,
+  .l8-float, .l8-float-2,
+  .l8-dot, .l8-ring::after,
+  .l8-shine::after,
+  .l8-mock,
+  .l8-scan,
+  .l8-faq details[open] .l8-faq-a,
+  .l8-panel, .l8-menu-item {
+    animation: none !important;
+  }
+  .l8-btn-primary, .l8-tile, .l8-sign path { transition: none !important; }
+}
+
+/* حالت سبک (html.lite-mode): بلورها و شناوری‌ها ساکت می‌شوند */
+html.lite-mode .l8-aur-1,
+html.lite-mode .l8-aur-2,
+html.lite-mode .l8-float,
+html.lite-mode .l8-float-2,
+html.lite-mode .l8-hero-grid-move,
+html.lite-mode .l8-shine::after,
+html.lite-mode .l8-scan { animation: none !important; }
+html.lite-mode .l8-aur-1,
+html.lite-mode .l8-aur-2 { opacity: 0.4 !important; }
+
+/* ---------- ۱۱) m-brand — واوردمارک «رنتال» ----------
+   لوگوتایپ حرفه‌ای: وزن ۹۰۰ + گرادیان تیل→زمرد (مُد-آگاه) + هالهٔ ظریف.
+   در مُد روشن روی کاغذ عاجیِ هیرو و هدرِ اسکرول‌شده هر دو AA است؛
+   در مُد تاریک نسخهٔ روشن (teal-200→emerald-300) جایگزین می‌شود. */
+:root {
+  --l8-brand-a: #0f766e; /* teal-700 */
+  --l8-brand-b: #047857; /* emerald-700 */
+}
+.dark {
+  --l8-brand-a: #99f6e4; /* teal-200 */
+  --l8-brand-b: #6ee7b7; /* emerald-300 */
+}
+.l8-brand-word {
+  font-weight: 900;
+  background: linear-gradient(115deg, var(--l8-brand-a) 18%, var(--l8-brand-b) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 10px color-mix(in srgb, var(--primary) 32%, transparent));
+}
+
+/* PERF(2-c): نویزِ mix-blend-overlay روی لایهٔ گریدِ متحرک هیرو، در هر
+   فریمِ حرکتِ گرید دوباره blend می‌شود (هزینهٔ ترکیب روی GPU ضعیف). در
+   موبایل و حالت سبک، blend خاموش و فقط opacity 3.5٪ می‌ماند — تفاوت
+   بصری در این شفافیت عملاً نامحسوس است، المان حذف نمی‌شود. */
+@media (max-width: 767px) {
+  .l8-noise { mix-blend-mode: normal !important; }
+}
+html.lite-mode .l8-noise { mix-blend-mode: normal !important; }
+
+/* ---------- ۱۲) m-perf — حالت سبک موبایل (<768px) + سخت‌افزار ضعیف ----------
+   بدون حذف هیچ انیمیشن/المانی: فقط شعاع بلورهای تزئینی و شیشه‌ها کم می‌شود
+   (64px→36px و 14px→9px). تفاوت بصری تقریباً نامحسوس است اما هزینهٔ paint
+   روی GPUهای ضعیف به‌شدت پایین می‌آید. همان تخفیف برای html.lite-mode
+   (لپ‌تاپ‌های ضعیف — طبق شکایت مالک) هم اعمال می‌شود؛ کلاس‌های شیشهٔ
+   سفارشی از فیلترِ [class*=backdrop-blur] globals دور مانده بودند. */
+@media (max-width: 767px) {
+  .l8-blob {
+    /* هاله‌های تزئینی — !important تا یوتیلیتی blur-3xl تیلویند را بشکند */
+    filter: blur(36px) !important;
+  }
+  .l8-glass,
+  .lnd-glass,
+  .lnd-glass-strong {
+    -webkit-backdrop-filter: blur(9px) !important;
+    backdrop-filter: blur(9px) !important;
+  }
+  .lnd-btn-ghost {
+    -webkit-backdrop-filter: blur(8px) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+}
+html.lite-mode .l8-blob {
+  filter: blur(36px) !important;
+}
+html.lite-mode .l8-glass,
+html.lite-mode .lnd-glass,
+html.lite-mode .lnd-glass-strong {
+  -webkit-backdrop-filter: blur(9px) !important;
+  backdrop-filter: blur(9px) !important;
+}
+html.lite-mode .lnd-btn-ghost {
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+/* ---------- ۱۳) m-fix — ناحیهٔ لمسی لینک‌های متنی ----------
+   لینک‌های درون‌متنی فوتر/FAQ بدون تغییر ظاهر، هدف لمسی ≥ ۴۴px می‌گیرند
+   (pseudo-element شفاف دور متن). */
+.l8-footer nav a,
+.l8-footer p a,
+.l8-faq .l8-faq-a a {
+  position: relative;
+}
+.l8-footer nav a::after,
+.l8-footer p a::after,
+.l8-faq .l8-faq-a a::after {
+  content: "";
+  position: absolute;
+  inset: -12px -10px;
+}
+
+/* ---------- ۱۴) PERF(2-c) — رندر تنبل بخش‌های زیر تاشو ----------
+   content-visibility:auto بخش‌های دور از دیدرس را از layout/style/paint
+   خارج می‌کند (برداشت بزرگ برای لپ‌تاپ‌های ضعیف طبق شکایت مالک)؛
+   contain-intrinsic-size با «auto» جایگاه اسکرول را بعد از اولین رندر
+   پایدار نگه می‌دارد. محتوا از اول کامل در DOM است (سئو/ctrl+F سالم)؛
+   در print حالت visible برمی‌گردد تا خروجی کامل باشد.
+   l8-below = سکشن‌های بلند؛ l8-below-sm = باندهای نزدیک تاشو (اعتماد/
+   مارکی/آمار) که انیمیشن بی‌نهایت‌شان (مارکی ۴۰s) بعد از خروج از دید
+   تیک نمی‌خورد. */
+.l8-below { content-visibility: auto; contain-intrinsic-size: auto 760px; }
+.l8-below-sm { content-visibility: auto; contain-intrinsic-size: auto 180px; }
+@media print {
+  .l8-below,
+  .l8-below-sm { content-visibility: visible; }
+}

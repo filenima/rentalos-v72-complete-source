@@ -1,0 +1,25 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": true,
+    "tsBuildInfoFile": "/tmp/t3a-site-editor.tsbuildinfo",
+    "noEmit": true
+  },
+  "include": [
+    "next-env.d.ts",
+    "app/page.tsx",
+    "lib/site-content.ts",
+    "components/site-editor/section-registry.ts",
+    "components/site-editor/site-editor-context.tsx",
+    "components/site-editor/editable-section.tsx",
+    "components/site-editor/site-editor-gate.tsx",
+    "components/site-editor/section-edit-sheet.tsx",
+    "components/site-editor/sections-manager-dialog.tsx",
+    "components/site-editor/custom-section-renderer.tsx",
+    "components/site-editor/site-editor-launcher-tab.tsx",
+    "components/site-editor/site-editor-bar.tsx",
+    "hooks/use-site-content.ts",
+    "app/api/site-content/route.ts"
+  ],
+  "exclude": ["node_modules"]
+}

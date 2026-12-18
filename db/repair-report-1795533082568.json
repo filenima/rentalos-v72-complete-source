@@ -1,0 +1,1055 @@
+{
+ "startedAt": "2026-11-24T15:11:22.321Z",
+ "verify": {
+  "quickCheck": "ok",
+  "published": 229,
+  "emptyOgImage": 12
+ },
+ "tables": [
+  {
+   "name": "DocumentSequence",
+   "rows": 2,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ApiKey",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SystemSettings",
+   "rows": 37,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SiteContent",
+   "rows": 1,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "AccountGroup",
+   "rows": 6,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Account",
+   "rows": 12,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SubAccount",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DetailAccount",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "JournalEntry",
+   "rows": 43,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "JournalLine",
+   "rows": 110,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "FiscalYear",
+   "rows": 7,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "CostCenter",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Warehouse",
+   "rows": 1,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ProductCategory",
+   "rows": 7,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Product",
+   "rows": 31,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "StockItem",
+   "rows": 30,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "StockMovement",
+   "rows": 101,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Party",
+   "rows": 9,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Invoice",
+   "rows": 25,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "InvoiceItem",
+   "rows": 121,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "BankAccount",
+   "rows": 2,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Check",
+   "rows": 3,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "PettyCash",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Loan",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Employee",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Payroll",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "TimeEntry",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "LeaveRequest",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "AnnualBonus",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Contact",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "FollowUp",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "LoyaltyMember",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "BOM",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "BOMItem",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ProductionOrder",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ProductionOrderItem",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Project",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ProjectTransaction",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Reminder",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "User",
+   "rows": 6,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "TenantMember",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "UserSession",
+   "rows": 20,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "AuditLog",
+   "rows": 28,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "AIConversation",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "AIMessage",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Notification",
+   "rows": 5,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Integration",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Webhook",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SupportTicket",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "TicketMessage",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SuperAdmin",
+   "rows": 1,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "License",
+   "rows": 7,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "PlatformAuditLog",
+   "rows": 212,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "BlockedIp",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ErrorLog",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "IpWhitelist",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "AiKnowledgeDoc",
+   "rows": 125,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SiteTestimonial",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "BlogPost",
+   "rows": 545,
+   "lost": [],
+   "partial": [
+    63,
+    15,
+    54,
+    50,
+    6,
+    511,
+    505,
+    87,
+    45,
+    500,
+    58,
+    527,
+    37,
+    56,
+    26,
+    44
+   ]
+  },
+  {
+   "name": "CmsPage",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "EcosystemConnection",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SeoMeta",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Currency",
+   "rows": 6,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ExchangeRate",
+   "rows": 10,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "MarketPriceSync",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Budget",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "BudgetItem",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "EmailTemplate",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Workflow",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SavedSearch",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Tag",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "EntityTag",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DocumentVersion",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DocumentTemplate",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "FeatureFlag",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ChurnSignal",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "EcosystemWebhook",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "PushSubscription",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "EmailQueue",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SmsTemplate",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DocumentLock",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DocumentEdit",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "EmailSequence",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "EmailSequenceEnrollment",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Referral",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "BugReport",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "WalletTransaction",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "WithdrawalRequest",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "PriceAlert",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ForecastRecord",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "LoyaltyPoint",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "InAppMessage",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "EmailABTest",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DomainEvent",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "NPSSurvey",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SecurityEvent",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "InsiderThreatRecord",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ThreatHuntReport",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "MaintenanceAlertRecord",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ETLJobRecord",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "CustomReport",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SecurityTrainingProgress",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "KnownDevice",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "KnownIp",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DimTenant",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DimParty",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DimProduct",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DimUser",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DimDate",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "FactInvoice",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "FactPayment",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "FactTransaction",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ETLBatch",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Campaign",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "TenantRateLimit",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "PublicApiKey",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "CrmNote",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "CrmDeal",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "CrmActivity",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "CustomerPortalAccess",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "PortalSession",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "FixedAsset",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DepreciationEntry",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "BankReconciliation",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "BankReconciliationLine",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ExpenseEntry",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "LogEntry",
+   "rows": 332,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ModianWebhookEvent",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ModianSyncLog",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ExchangeRateHistory",
+   "rows": 1584,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "InsurancePolicy",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ReceiptScan",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "BankStatementImport",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "ScheduledReport",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "TenantDomain",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SupportChatSession",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SupportChatMessage",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "WebhookDelivery",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Advertisement",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "TenantComment",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "AppVersion",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "SidebarConfig",
+   "rows": 1,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DiscountRule",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "PriceExperiment",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "PushABTest",
+   "rows": 2,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "PushSchedule",
+   "rows": 1,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "NewsletterSubscriber",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "WidgetView",
+   "rows": 12,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "PartnerRequest",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Coupon",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "CouponRedemption",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Tenant",
+   "rows": 7,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "NewsletterIssue",
+   "rows": 2,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "BlogArticleRating",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "CmsPageVersion",
+   "rows": 6,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "LicenseInstallment",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "LicensePaymentPlan",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "IpGeoCache",
+   "rows": 1,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "RegistrationGuard",
+   "rows": 0,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Storefront",
+   "rows": 1,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "StorefrontCustomer",
+   "rows": 1,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "StorefrontOrder",
+   "rows": 2,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "RentalBranch",
+   "rows": 2,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Equipment",
+   "rows": 12,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "Reservation",
+   "rows": 10,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "RentalContract",
+   "rows": 3,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "DeliveryRecord",
+   "rows": 9,
+   "lost": [],
+   "partial": []
+  },
+  {
+   "name": "MaintenanceRecord",
+   "rows": 2,
+   "lost": [],
+   "partial": []
+  }
+ ],
+ "restoredFromBackup": [
+  "acceptable-expenses-guide",
+  "ai-financial-automation-guide",
+  "best-accounting-software-iran-1404",
+  "business-financial-formulas-reference",
+  "contractor-accounting-guide",
+  "fisheries-aquaculture-accounting",
+  "food-cost-calculation-restaurant",
+  "greenhouse-farm-accounting",
+  "moadian-system-complete-guide",
+  "mobile-phone-repair-accounting",
+  "multi-company-accounting-guide",
+  "restaurant-accounting-complete-guide"
+ ],
+ "stubbed": [
+  "crane-rental-guide-iran",
+  "event-tent-rental-guide",
+  "generator-rental-complete-guide-1404",
+  "mashhad-rental-market-guide"
+ ]
+}
